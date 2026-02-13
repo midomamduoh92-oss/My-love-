@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رسالة خاصة ❤️</title>
+    <style>
+        body { font-family: 'Arial', sans-serif; background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%); display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; overflow: hidden; }
+        .card { background: rgba(255, 255, 255, 0.9); padding: 30px; border-radius: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.1); text-align: center; width: 90%; max-width: 400px; backdrop-filter: blur(5px); border: 1px solid rgba(255,255,255,0.3); }
+        h2 { color: #d32f2f; margin-bottom: 20px; }
+        input { width: 85%; padding: 12px; margin: 15px 0; border: 2px solid #ffcdd2; border-radius: 12px; outline: none; text-align: center; font-size: 16px; transition: 0.3s; }
+        input:focus { border-color: #d32f2f; box-shadow: 0 0 10px rgba(211,47,47,0.2); }
+        button { background: #d32f2f; color: white; border: none; padding: 12px 30px; border-radius: 12px; cursor: pointer; font-size: 18px; font-weight: bold; transition: 0.3s; width: 100%; }
+        button:hover { background: #b71c1c; transform: translateY(-2px); }
+        #secretContent { display: none; animation: fadeIn 1.5s ease-in-out; }
+        .heart { color: #d32f2f; font-size: 60px; margin-bottom: 10px; animation: pulse 1.5s infinite; }
+        img { width: 100%; border-radius: 15px; margin-top: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+<audio id="loveSong">
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+<div class="card" id="loginCard">
+    <div class="heart">❤️</div>
+    <h2>عشان تشوفي الهدية دخلي الباسورد</h2>
+    <input type="password" id="passInput" placeholder="اكتبي الباسورد هنا...">
+    <button onclick="checkPass()">افتح الهدية ✨</button>
+</div>
+
+<div class="card" id="secretContent">
+    <div class="heart">💖</div>
+    <h2>كل سنة وأنتِ منورة حياتي!</h2>
+    <p>بمناسبة عيد الحب، حبيت أقولك إنك أحلى حاجة حصلتلي في الدنيا دي كلها.. ربنا يخليكي ليا يا أغلى ما عندي. ❤️</p>
+    <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJpZ3Z4bmR0ZzR4ZzR4ZzR4ZzR4ZzR4ZzR4ZzR4ZzR4ZzR4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/l41lTfuxV6m176V96/giphy.gif" alt="Love Image">
+    <br><br>
+    <p style="font-size: 12px; color: #888;">اسمعي الأغنية وانتي بتقرأي 😉</p>
+</div>
+
+<script>
+    function checkPass() {
+        const pass = document.getElementById('passInput').value;
+        const correctPass = "2026"; // <--- غير الباسورد من هنا (مثلاً تاريخ ميلادها)
+        const song = document.getElementById('loveSong');
+
+        if (pass === correctPass) {
+            document.getElementById('loginCard').style.display = 'none';
+            document.getElementById('secretContent').style.display = 'block';
+            
+            // تشغيل الأغنية
+            song.play().catch(error => {
+                console.log("المتصفح منع التشغيل التلقائي، مفيش مشكلة");
+            });
+        } else {
+            alert("الباسورد غلط.. حاولي تاني يا قمري 😂❤️");
+        }
+    }
+</script>
+
+</body>
+</html>
